@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A P Durai Selvan - Process Associate</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .resume-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) rotate(180deg); }
+        }
+
+        .profile-section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .name {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            height: fit-content;
+        }
+
+        .main-content {
+            padding: 0 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .objective {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            padding: 25px;
+            background: linear-gradient(135deg, #f1f3f4, #e8eaed);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover, .project-item:hover, .education-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .job-header, .project-header, .education-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .job-title, .project-title, .degree {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .company, .client, .institution {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .duration, .year {
+            color: #666;
+            font-size: 0.95em;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .responsibilities, .project-details {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .responsibilities li, .project-details li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .responsibilities li::before, .project-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .personal-info {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .personal-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            min-width: 120px;
+        }
+
+        .awards {
+            margin-top: 20px;
+        }
+
+        .award-item {
+            background: linear-gradient(135deg, #ffc107, #ffb300);
+            color: #333;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .print-btn {
+                display: none;
+            }
+            .resume-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="resume-card">
+            <header class="header">
+                <div class="profile-section">
+                    <h1 class="name">A P DURAI SELVAN</h1>
+                    <p class="title">Process Associate | Data Analytics Professional</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91-9962002117</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>duraiselvanap@gmail.com</span><section id="contact" class="section-fade-in pt-16 pb-8 scroll-mt-20 text-center">
+                            <a href="mailto:duraiselvanap@gmail.com" class="inline-block bg-[#81b29a] text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-[#6b997a] transition">Email Me</a>
+        </section>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <a href="https://www.linkedin.com/in/durai-selvan-a-p/" class="inline-block bg-[#81b29a] text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-[#6b997a] transition">LinkedIn</a><span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <a href=" /" class="inline-block bg-[#81b29a] text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-[#6b997a] transition">GitHub</a><span>
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <aside class="sidebar">
+                    <section class="section">
+                        <h2 class="section-title">Skills</h2>
+                        <div class="skill-category">
+                            <h4><i class="fas fa-chart-bar"></i> Data Analytics</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Power BI</span>
+                                <span class="skill-tag">Advanced Excel</span>
+                                <span class="skill-tag">DAX Functions</span>
+                                <span class="skill-tag">Data Visualization</span>
+                                <span class="skill-tag">Data Cleaning</span>
+                                <span class="skill-tag">Data Transformation</span>
+                                <span class="skill-tag">Data Modeling</span>
+                                <span class="skill-tag">Data Analysis</span>
+                                <span class="skill-tag">Tableau</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4><i class="fas fa-database"></i> Database & Tools</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">SQL Server</span>
+                                <span class="skill-tag">MySQL</span>
+                                <span class="skill-tag">VBA Macros</span>
+                                <span class="skill-tag">Python</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4><i class="fas fa-cogs"></i> Business Tools</h4>
+                            <div class="skill-tags">
+                                <span class="skill-tag">SAP FICO</span>
+                                <span class="skill-tag">Tally ERP</span>
+                                <span class="skill-tag">Tableau</span>
+                                <span class="skill-tag">PowerPoint</span>
+                                <span class="skill-tag">MS Office</span>
+                                <span class="skill-tag">Advanced Excel</span>
+                                <span class="skill-tag">MIS Reporting</span>
+                                <span class="skill-tag">Data Management</span>
+                                <span class="skill-tag">Decision-making</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <div class="personal-info">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <div class="info-item">
+                                <strong>DOB:</strong>
+                                <span>26-10-2000</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Status:</strong>
+                                <span>Single</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Location:</strong>
+                                <span>Chennai, Tamil Nadu</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Nationality:</strong>
+                                <span>Indian</span>
+                            </div>
+
+                            <div class="awards">
+                                <h3><i class="fas fa-trophy"></i> Awards & Recognition</h3>
+                                <div class="award-item">
+                                    <i class="fas fa-medal"></i>
+                                    <span>Certificate of Appreciation - TCS (Feb 2024)</span>
+                                </div>
+                                <div class="award-item">
+                                    <i class="fas fa-star"></i>
+                                    <span>Star Performer Award - TCS (Aug 2023)</span>
+                                </div>
+                                <div class="award-item">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>1st Place AD Film Competition (2019)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+
+                <main class="main-content">
+                    <section class="section">
+                        <h2 class="section-title">Professional Objective</h2>
+                        <div class="objective">
+                            <p>Seeking excellence in the chosen professional field through self-motivation, hard work and augmentation of core skills required for effectively delivering results. I believe strongly in the concept of work through positive motivation with 4 years of experience in Data Analysis, specializing in Power BI, Advanced Excel, and data management solutions.</p>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Work Experience</h2>
+                        <div class="experience-item">
+                            <div class="job-header">
+                                <div>
+                                    <h3 class="job-title">Process Associate</h3>
+                                    <p class="company">Tata Consultancy Services</p>
+                                    <p class="duration">August 2021 - Present</p>
+                                </div>
+                            </div>
+                            <p><strong>Project:</strong> Corelogic | <strong>Role:</strong> MIS Executive</p>
+                            <ul class="responsibilities">
+                                <li>Preparing Monthly Performance Reports for Senior Management</li>
+                                <li>Creating Hourly and Daily Production Status Reports</li>
+                                <li>Developing FTEs Reports for Monthly Billing</li>
+                                <li>Designing templates (time tracker, job tracker) for cross-functional teams</li>
+                                <li>Creating SOP/Specifications presentations for process optimization</li>
+                                <li>Automated Daily Job Tracker Report eliminating manual data collection</li>
+                                <li>Implemented automated Regional Schedule with change tracking capabilities</li>
+                                <li>Developed automated Report Mailing Process via Outlook</li>
+                                <li>Created fully automated reports using VBA Macros in Excel</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Key Projects</h2>
+                        
+                        <div class="project-item">
+                            <div class="project-header">
+                                <div>
+                                    <h3 class="project-title">Data Analytics Job Simulation</h3>
+                                    <p class="client">Client: Deloitte</p>
+                                </div>
+                                <span class="duration">Hours Saved: 4</span>
+                            </div>
+                            <p class="project-details">Analyzed datasets to create comprehensive dashboards and conduct forensic investigations, providing clear insights and actionable recommendations for business decision-making.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Advanced Excel</span>
+                                <span class="tech-tag">Tableau</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-header">
+                                <div>
+                                    <h3 class="project-title">Data Visualisation: Empowering Business</h3>
+                                    <p class="client">Client: TCS (Tata Consultancy Services)</p>
+                                </div>
+                                <span class="duration">Hours Saved: 6</span>
+                            </div>
+                            <p class="project-details">Analyzed online retail performance data to identify revenue drivers, customer segments, and expansion opportunities. Developed executive-level visualizations for strategic planning.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Advanced Excel</span>
+                                <span class="tech-tag">Power BI</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-header">
+                                <div>
+                                    <h3 class="project-title">Customer Analytics Simulation</h3>
+                                    <p class="client">Client: Quantium</p>
+                                </div>
+                                <span class="duration">Hours Saved: 6</span>
+                            </div>
+                            <p class="project-details">End-to-end data preparation and customer analytics including data import, cleaning, transformation, and exploratory analysis. Created interactive dashboards highlighting consumer insights and spending patterns.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Advanced Excel</span>
+                                <span class="tech-tag">Power BI</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Education</h2>
+                        <div class="education-item">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="degree">B.Com. (General)</h3>
+                                    <p class="institution">Alpha Arts & Science College, Porur</p>
+                                </div>
+                                <span class="year">2018-2021 | 80%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="education-item">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="degree">Higher Secondary Certificate (HSC)</h3>
+                                    <p class="institution">Swamy's School</p>
+                                </div>
+                                <span class="year">2017-2018 | 70%</span>
+                            </div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="degree">Secondary School Certificate (SSC)</h3>
+                                    <p class="institution">Swamy's School</p>
+                                </div>
+                                <span class="year">2016-2017 | 76%</span>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <script>
+        // Add smooth scrolling and animation effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill tags on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.experience-item, .project-item, .education-item, .skill-category').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Add click animation to skill tags
+            document.querySelectorAll('.skill-tag, .tech-tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
